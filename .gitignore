@@ -1,0 +1,22 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Model weights and checkpoints
+*.pt
+*.pth
+*.safetensors
+*.bin
+checkpoint-*/
+
+# Experiment 
+runs/
+wandb/
+logs/
+steering_results/
+*.log
+
+# Environment 
+.env
+venv/
+.venv/
