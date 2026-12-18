@@ -1,6 +1,6 @@
 # SAE-OPT
 
-**[Steered Generation via Gradient-Based Optimization on Sparse Query Features](https://arxiv.org/abs/2605.23040)**  
+**[Steered Generation via Gradient-Based Optimization on Sparse Query Features]**  
 Sumanta Bhattacharyya and Pedram Rooshenas · University of Illinois Chicago
 
 SAE-OPT steers language model generation by modifying query vectors within a single attention layer. 
