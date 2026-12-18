@@ -7701,23 +7701,6 @@ using namespace std;
 
 int countDigits(int num) {
     int count = 0;
-    while (num > 0) {    
-        num /= 10;
-        count++;
-    }
-    return count;
-}
-
-int main() {
-    int number = 12345;
-    cout << ""Number of digits in "" << number << "" is: "" << countDigits(number);
-    return 0;
-}",cpp,easy,"Your code correctly employs fundamental elements of C++ including the while loop construct, arithmetic operators, and basic integer operations. The function declaration and parameter passing demonstrate essential programming syntax knowledge.",2,"The solution shows good comprehension of how integer division repeatedly removes digits, and how this mathematical relationship can be used to count digits. The connection between division by 10 and digit extraction is well demonstrated.",2,You've successfully implemented the digit counting logic using a while loop and integer division. The solution properly handles positive integers and demonstrates practical application of loop control and counter variables.,2,"The relationship between the loop condition, division operation, and counter increment forms a cohesive pattern. Each iteration effectively removes one digit while tracking the total, showing good understanding of algorithmic flow.",2,"While the solution works for positive integers, it doesn't handle negative numbers or zero. The approach is memory efficient as it modifies the input directly, but this means the original number is lost after counting.",2,"Consider extending the function to handle negative numbers by using absolute value, and adding input validation. You might also explore alternative approaches using logarithms or string conversion for comparison of efficiency.",2,
-function with while-loop (Variation 1),Write a function that counts the number of digits in a given integer using a while loop.,"#include <iostream>
-using namespace std;
-
-int countDigits(int num) {
-    int count = 0;
     while (num > 0) {   
         num /= 10;
         count++;
@@ -7753,42 +7736,6 @@ using namespace std;
 int countDigits(int num) {
     int count = 0;
     while (num != 0) {
-        count++;    
-        num /= 10;
-    }
-    if(num == 0) count++;   
-    return count;
-}
-
-int main() {
-    int number = 12345;
-    cout << ""Number of digits in "" << number << "" is: "" << countDigits(number);
-    return 0;
-}",cpp,easy,"Your code demonstrates fundamental understanding of while loops and arithmetic operations. The core structure uses integer division by 10 to process digits, showing knowledge of basic numeric manipulation in C++. The modulo operation could be a useful addition to remember for similar problems.",3,"The relationship between integer division and digit counting is well implemented. The logic follows the principle that dividing by 10 removes the last digit, creating a natural counting mechanism. However, the special case for zero needs deeper consideration in the overall flow.",3,"The implementation successfully counts digits for positive integers, but fails for zero and negative numbers. The condition num != 0 works for the counting loop, yet the subsequent zero check creates a logical inconsistency that affects the function's practical reliability.",3,"The code reveals an interesting pattern of digit extraction through successive division, but the separate zero check disrupts this pattern. The relationship between the while loop's termination and the final count increment creates an edge case that needs resolution.",2,"While the solution effectively handles most positive integers, its treatment of edge cases is problematic. The additional check for zero after the while loop leads to incorrect results for single-digit numbers, suggesting a need to rethink the counting strategy.",2,"Consider initializing count to 1 and modifying the while loop condition to num/10 != 0, eliminating the need for the separate zero check. This would create a more elegant solution that handles all cases uniformly, including zero and negative numbers with proper absolute value handling.",3,
-function with while-loop (Variation 3),Write a function that counts the number of digits in a given integer using a while loop.,"#include <iostream>
-using namespace std;
-
-int countDigits(int num) {
-    int count = 0;
-    while (num != 0) {
-        count++;   
-        num /= 10;
-    }
-    if(num == 0) count++;   
-    return count;
-}
-
-int main() {
-    int number = 12345;
-    cout << ""Number of digits in "" << number << "" is: "" << countDigits(number);
-    return 0;
-}",cpp,easy,"Your code demonstrates fundamental understanding of while loops and integer division operations. The basic structure shows you recognize how to use integer division by 10 to process digits, though the handling of zero needs attention as it's currently implemented incorrectly.",2,"The relationship between integer division and digit extraction is well-represented in your solution. You've grasped how repeated division by 10 systematically removes digits, though the connection between this process and handling edge cases like zero could be strengthened.",2,"You've implemented the digit counting logic using a while loop effectively, showing good practical application of loop control and arithmetic operations. However, the separate condition for zero creates unnecessary complexity and actually introduces a bug in the counting logic.",2,"The code's structure reveals a pattern of digit extraction through successive division, but the additional check for zero disrupts this pattern. The relationship between the main loop and the zero check shows a misunderstanding of how the algorithm handles single-digit numbers.",2,"While the core algorithm is efficient with O(log n) complexity, the additional zero check reduces reliability. The solution works for most positive integers but fails for zero and some single-digit numbers, indicating a need to reconsider the zero-handling approach.",2,"Consider initializing count to 1 and adjusting the while loop condition to 'while (num/10 > 0)' for a more elegant solution. This would eliminate the need for special zero handling and create a more robust, maintainable implementation.",2,
-function with while-loop (Variation 3),Write a function that counts the number of digits in a given integer using a while loop.,"#include <iostream>
-using namespace std;
-
-int countDigits(int num) {
-    int count = 0;
-    while (num != 0) {
         count++;   
         num /= 10;
     }
@@ -7801,23 +7748,6 @@ int main() {
     cout << ""Number of digits in "" << number << "" is: "" << countDigits(number);
     return 0;
 }",cpp,easy,"The code demonstrates fundamental use of a while loop and integer division operations. The counting mechanism employs basic arithmetic with the modulo operator to process digits, showing core understanding of number manipulation in C++.",2,"The solution recognizes the relationship between decimal places and integer division by 10. Each iteration effectively removes the rightmost digit, demonstrating understanding of how numbers can be systematically decomposed through division.",2,"The implementation successfully handles positive integers but contains a logical error in the zero case. The additional check for num == 0 after the while loop is misplaced, as num will always be 0 at that point, leading to incorrect counting for single-digit numbers.",2,"The algorithm's structure reveals a pattern of decimal place reduction, where each division operation correlates to one digit count. However, the edge case handling shows a disconnect between the loop's exit condition and the final zero check.",2,"While the solution is efficient with O(log n) complexity and minimal memory usage, its handling of edge cases, particularly for zero and single-digit numbers, is problematic. The approach is elegant for multi-digit numbers but needs refinement for comprehensive accuracy.",2,"The function could be enhanced by implementing a direct check for zero at the start, eliminating the need for the post-loop condition. Additionally, considering negative numbers and potentially using unsigned types could make the solution more robust and widely applicable.",2,
-function with while-loop (Variation 4),Write a function that counts the number of digits in a given integer using a while loop.,"#include <iostream>
-using namespace std;
-
-int countDigits(int num) {
-    int count = 0;
-    while (num) {    
-        num = num/10;
-        count++;
-    }
-    return count;
-}
-
-int main() {
-    int number = 12345;
-    cout << ""Number of digits in "" << number << "" is: "" << countDigits(number);
-    return 0;
-}",cpp,easy,"Your code demonstrates fundamental understanding of while loops and integer division operations. The core structure shows proper use of basic arithmetic operators and variable initialization, which are essential building blocks for digit counting algorithms.",2,"The relationship between integer division by 10 and digit extraction is well implemented. Each iteration effectively removes the rightmost digit, showing good comprehension of how numbers can be systematically broken down through division.",2,"You've successfully implemented the digit counting logic using a while loop, demonstrating practical application of number manipulation. The function correctly handles positive integers and returns an accurate count through iterative division.",2,"The solution reveals a clear pattern of decimal place value manipulation. The relationship between the loop condition and count increment shows efficient digit extraction, though it doesn't address edge cases like negative numbers or zero.",2,"The approach is memory-efficient and performs well for positive integers, using minimal variables and straightforward arithmetic. However, the current implementation's limitation with negative numbers and zero input could impact its robustness in real applications.",2,"Consider enhancing the function by adding input validation for negative numbers, handling zero as a special case, and potentially using string conversion for more versatile digit manipulation. You might also explore recursive approaches or logarithmic solutions for different perspectives.",2,
 function with while-loop (Variation 4),Write a function that counts the number of digits in a given integer using a while loop.,"#include <iostream>
 using namespace std;
 
@@ -8187,22 +8117,6 @@ function with while-loop (Variation 2),Write a function that counts the number o
 using namespace std;
 
 int countDigits(int num) {
-    int count = 1;  
-    while (num != 0) {
-        num /= 10;
-        count++;
-    }
-    return count;
-}
-
-int main() {
-    cout << countDigits(12345);
-    return 0;
-}",cpp,easy,"Your code demonstrates fundamental understanding of while loops and integer division operations. The basic structure using num /= 10 shows recognition of how digits can be extracted from numbers, though the initial count value of 1 needs attention.",2,"The relationship between integer division and digit counting is clear in your approach. You've grasped how repeated division by 10 reduces a number while tracking digit count, though consider how this relates to zero and negative numbers.",2,"You've implemented the digit counting logic using a while loop effectively, but the initialization of count to 1 leads to off-by-one errors. For instance, counting 12345 will return 6 instead of 5 digits. Consider starting count at 0.",3,"The solution reveals a pattern of decimal place value manipulation, where each iteration removes one digit. However, the current implementation doesn't handle edge cases like negative numbers or zero properly, which could lead to incorrect counts.",2,"While your approach is efficient with O(log n) complexity and minimal memory usage, the accuracy issues with count initialization and edge cases make it partially effective. The core logic is sound but requires refinement for robustness.",2,"Consider enhancing the function by adding absolute value handling for negative numbers, special case handling for zero, and input validation. You might also explore alternative approaches using logarithms or string conversion for comparison.",2,
-function with while-loop (Variation 2),Write a function that counts the number of digits in a given integer using a while loop.,"#include <iostream>
-using namespace std;
-
-int countDigits(int num) {
     int count = 1; 
     while (num != 0) {
         num /= 10;
@@ -8491,46 +8405,6 @@ int main() {
     cout << ""Sum from 1 to "" << n << "" is: "" << calculateSum(n);
     return 0;
 }",cpp,easy,"Your code demonstrates basic understanding of while loops and variable manipulation, but notice that the sum variable isn't initialized. This oversight in memory management is fundamental to C++ programming and could lead to undefined behavior.",2,"The relationship between the counter variable i and the accumulator sum shows comprehension of iterative summation. However, the logic could be clearer by showing how each iteration builds upon the previous sum value to reach the final result.",2,"You've implemented the summation algorithm using a while loop effectively, though consider how this same problem could be solved using the mathematical formula n*(n+1)/2. The current implementation demonstrates practical iteration but at a computational cost.",2,"The code structure reveals a linear time complexity pattern where each number must be processed sequentially. The relationship between the loop condition, increment operation, and sum accumulation forms a classic iterative pattern common in computational problems.",2,"While your solution correctly solves the problem, it's worth considering its efficiency. The iterative approach requires O(n) operations, whereas a mathematical formula would provide O(1) performance. Consider the trade-off between code readability and execution speed.",3,"Consider enhancing the code by adding input validation, implementing error handling for negative numbers, or creating an overloaded version that works with different numeric types. You might also explore implementing this using recursion or a for loop for comparison.",2,
-function with while-loop (Variation 2),Write a function that calculates the sum of numbers from 1 to n using a while loop.,"#include <iostream>
-using namespace std;
-
-int calculateSum(int n) {
-    int sum;
-    int i = 1;
-    while (i <= n) {    
-        sum += i;
-        i++;
-    }
-    return sum;
-}
-
-int main() {
-    int n;
-    cout << ""Enter a number: "";
-    cin >> n;
-    cout << ""Sum from 1 to "" << n << "" is: "" << calculateSum(n);
-    return 0;
-}",cpp,easy,"Your code shows fundamental understanding of while loops and variable initialization, but notice that the sum variable isn't initialized. This oversight in basic variable declaration can lead to undefined behavior in C++. Remember that all variables need proper initialization before use.",3,"The relationship between the counter variable i and the accumulator sum demonstrates sequential addition, but consider how this relates to mathematical series. The logic follows an arithmetic sequence pattern where each iteration adds the next number to a running total.",2,"You've implemented a running sum using a while loop effectively, though the same logic could be applied in different contexts like calculating averages or factorials. The input handling shows practical application of user interaction, but consider adding input validation.",2,"The solution uses an iterative approach where the relationship between loop control (i <= n) and accumulation (sum += i) works together. However, examine how this approach compares to the mathematical formula n * (n + 1) / 2 in terms of computational steps and efficiency.",2,"While your implementation correctly solves the problem, it has O(n) time complexity compared to the constant-time mathematical solution. Consider the trade-offs between readability of the iterative approach versus the efficiency of the mathematical formula, especially for large values of n.",2,"Consider enhancing this solution by implementing error handling for negative inputs, adding overflow detection for large numbers, or creating a version using recursion. You could also extend it to handle different types of series or implement it as a template function for different numeric types.",2,
-function with while-loop (Variation 3),Write a function that calculates the sum of numbers from 1 to n using a while loop.,"#include <iostream>
-using namespace std;
-
-int calculateSum(int n) {
-    int sum = 0;
-    int i = 0;          
-    while (i <= n) {
-        sum += i;
-        i++;
-    }
-    return sum;
-}
-
-int main() {
-    int n;
-    cout << ""Enter a number: "";
-    cin >> n;
-    cout << ""Sum from 1 to "" << n << "" is: "" << calculateSum(n);
-    return 0;
-}",cpp,easy,"Your code demonstrates fundamental understanding of while loops, variables, and basic arithmetic operations. The initialization of sum and i, along with the increment operation shows grasp of essential loop control structures. The function parameter and return statement reflect basic function syntax knowledge.",3,"The relationship between the loop counter i and accumulator sum shows comprehension of iterative summation. The logic flow demonstrates understanding of how while loops continue until a condition is met, and how running sums are built up gradually through repeated additions.",2,"You've successfully implemented the summation algorithm using appropriate control structures. However, starting i at 0 instead of 1 includes an extra iteration that affects accuracy. The input/output handling in main() shows practical application of console interaction.",3,"The program structure reveals a clear separation between calculation logic and user interaction. The relationship between n, i, and sum forms a mathematical progression, though the initialization of i at 0 creates an off-by-one pattern that impacts the final result.",2,"While the code functions, initializing i at 0 makes it less efficient and mathematically incorrect for this specific task. The solution would be more effective starting i at 1, and the current implementation adds an extra unnecessary iteration that affects both accuracy and performance.",2,"Consider enhancing this solution by using the mathematical formula n*(n+1)/2 for better performance, or adding input validation to handle negative numbers. You could also extend functionality to calculate sums between any two numbers or implement error handling for edge cases.",2,
 function with while-loop (Variation 3),Write a function that calculates the sum of numbers from 1 to n using a while loop.,"#include <iostream>
 using namespace std;
 
@@ -8571,26 +8445,6 @@ int main() {
     cout << ""Sum from 1 to "" << n << "" is: "" << calculateSum(n);
     return 0;
 }",cpp,easy,"Your code shows familiarity with fundamental elements like while loops, variables, and basic arithmetic operations. However, there's a critical oversight in the sum calculation where 'sum = i' overwrites the running total instead of adding to it.",2,"The relationship between the loop counter 'i' and the accumulating sum isn't properly established. The logic should maintain a running total by adding each number to the previous sum, demonstrating the cumulative nature of the sequence.",2,"The implementation attempts to use a while loop for iteration, but the summation principle isn't correctly applied. The statement 'sum = i' should be 'sum += i' to properly accumulate values as the loop progresses through numbers 1 to n.",2,"The program structure shows clear separation between input, processing, and output components. However, the core algorithm in calculateSum() breaks the pattern of sequential summation by replacing instead of accumulating values, leading to incorrect results.",2,"While the approach of using a while loop is appropriate for this task, the current implementation is inefficient and incorrect. The function returns only the last value of i instead of the intended sum, failing to meet the basic requirement of summing sequential numbers.",2,"Consider enhancing this solution by either using the mathematical formula (n * (n + 1)) / 2 for better performance, or implementing error handling for negative inputs. You could also extend it to handle different sequence types or step values.",2,
-function with while-loop (Variation 4),Write a function that calculates the sum of numbers from 1 to n using a while loop.,"#include <iostream>
-using namespace std;
-
-int calculateSum(int n) {
-    int sum = 0;
-    int i = 1;
-    while (i <= n) {
-        sum = i;        
-        i++;
-    }
-    return sum;
-}
-
-int main() {
-    int n;
-    cout << ""Enter a number: "";
-    cin >> n;
-    cout << ""Sum from 1 to "" << n << "" is: "" << calculateSum(n);
-    return 0;
-}",cpp,easy,"Your code shows familiarity with fundamental elements like while loops, variables, and basic arithmetic operations. However, there's a critical error in the sum calculation where you're assigning rather than adding with the sum = i statement, losing the running total concept.",2,"The relationship between the loop counter i and the sum variable isn't properly established. The logic should maintain a running total by accumulating values, demonstrating how each iteration contributes to the final sum through addition rather than assignment.",2,The implementation needs adjustment in how it applies the summation concept. Change sum = i to sum += i to properly accumulate values. This modification will correctly implement the mathematical sequence sum formula you're trying to achieve.,3,"The current logic flow breaks the relationship between sequential numbers and their cumulative sum. The loop structure is sound, but the internal operation fails to maintain the mathematical pattern of progressive addition needed for sequence summation.",2,"While your approach using a while loop is valid for this problem, the current implementation is inefficient and incorrect. Consider that your function returns only the last value of i instead of the intended sum of all numbers from 1 to n.",2,"Beyond fixing the immediate issue, consider exploring alternative approaches like using the mathematical formula n*(n+1)/2 for better performance, or implementing this with different loop structures like for loops or even recursion for learning purposes.",1,
 function with while-loop,Write a function that counts the number of digits in a given integer using a while loop.,"#include <iostream>
 using namespace std;
 
@@ -8704,25 +8558,6 @@ int main() {
     cout << ""Reversed number: "" << reverseNumber(number);
     return 0;
 }",cpp,easy,"Your code demonstrates solid grasp of fundamental elements including while loops, modulo operations, and integer division. The basic structure shows clear understanding of variable initialization and arithmetic operations essential for number manipulation.",2,The relationship between modulo and division operations forms the core mechanism for digit extraction. Your implementation shows good comprehension of how each iteration progressively builds the reversed number through decimal place manipulation.,2,"You've effectively implemented the number reversal algorithm using appropriate control flow and arithmetic operations. The solution demonstrates practical application of mathematical concepts in programming, handling the digit-by-digit reversal systematically.",2,"The code reveals a clear pattern of digit extraction and reconstruction, where each iteration performs two key operations: digit extraction via modulo and position shifting via multiplication. This approach efficiently handles the number decomposition process.",2,"Your solution is efficient and straightforward, using minimal memory and processing power. However, it doesn't address potential integer overflow scenarios which could occur with large numbers, presenting a limitation in robustness.",2,Consider enhancing the solution by incorporating overflow detection or using long long for larger numbers. Adding input validation and handling negative numbers could make the function more versatile and production-ready.,2,
-function with while-loop (Variation 1),Write a function that reverses a given integer using a while loop.,"#include <iostream>
-using namespace std;
-
-int reverseNumber(int num) {
-    int reversed = 0;
-    while (num > 0) {         
-        reversed = reversed * 10 + num % 10;
-        num /= 10;
-    }
-    return reversed;
-}
-
-int main() {
-    int number;
-    cout << ""Enter a number: "";
-    cin >> number;
-    cout << ""Reversed number: "" << reverseNumber(number);
-    return 0;
-}",cpp,easy,"Your code demonstrates solid grasp of fundamental elements like while loops, modulo operations, and integer division. The basic structure shows clear understanding of variable initialization and arithmetic operations needed for number manipulation.",2,The relationship between modulo and division operations forms the core mechanism for digit extraction. You've shown good comprehension of how each iteration progressively builds the reversed number through place value manipulation.,2,You've effectively implemented the number reversal algorithm using appropriate control flow and arithmetic operations. The function structure with proper parameter passing and return value shows practical application of programming concepts.,2,"The solution reveals careful consideration of digit processing sequence, where each digit is extracted from right to left while building the reversed number from left to right. The relationship between multiplication by 10 and the previous result creates the correct place values.",2,"While your solution works efficiently for positive integers, it doesn't handle negative numbers or potential overflow cases. The algorithm's simplicity is commendable, but its robustness could be improved by considering edge cases.",2,"Consider extending the solution to handle negative numbers, implement overflow detection, or create a more versatile function that could work with different number bases. Adding input validation could enhance the program's reliability.",2,
 function with while-loop (Variation 1),Write a function that reverses a given integer using a while loop.,"#include <iostream>
 using namespace std;
 
@@ -9898,23 +9733,6 @@ function with while-loop (Variation 1),Write a function that finds the Greatest 
 using namespace std;
 
 int findGCD(int a, int b) {
-    while (b > 0) {         
-        int temp = b;
-        b = a % b;
-        a = temp;
-    }
-    return b;                 
-}
-
-int main() {
-    int num1 = 48, num2 = 36;
-    cout << ""GCD of "" << num1 << "" and "" << num2 << "" is: "" << findGCD(num1, num2);
-    return 0;
-}",cpp,medium,"Your code correctly implements the fundamental structure of Euclidean algorithm using a while loop and modulo operation. The basic elements including variable declaration, loop construction, and return statement are properly placed, showing good recall of core programming constructs.",2,The implementation demonstrates solid comprehension of how the GCD algorithm works through repeated division. The relationship between the temporary variable storage and the swapping process shows understanding of how successive remainders lead to the final common divisor.,2,"You've successfully translated the mathematical concept of GCD into working code, implementing the iterative approach effectively. However, returning 'b' instead of 'a' at the end could lead to incorrect results since 'b' becomes zero when the loop terminates.",2,The algorithm's flow reveals efficient use of variable swapping without needing an extra storage variable throughout the loop. The relationship between the input parameters and their progressive reduction shows good grasp of the underlying mathematical pattern.,2,"While the implementation is generally effective, it lacks input validation for negative numbers or zero inputs. The current approach is memory-efficient but could benefit from error handling to make it more robust in real-world applications.",2,"Consider enhancing the function by adding input validation, supporting multiple numbers, or implementing an alternative recursive approach. You could also extend it to find the Least Common Multiple using the relationship between LCM and GCD.",2,
-function with while-loop (Variation 1),Write a function that finds the Greatest Common Divisor of two numbers using a while loop.,"#include <iostream>
-using namespace std;
-
-int findGCD(int a, int b) {
     while (b > 0) {          
         int temp = b;
         b = a % b;
@@ -10028,23 +9846,6 @@ int main() {
     cout << ""GCD of "" << num1 << "" and "" << num2 << "" is: "" << findGCD(num1, num2);
     return 0;
 }",cpp,medium,"Your code shows recognition of basic GCD computation elements including the while loop structure and variable assignments. However, there's a fundamental error in the division operation - you're using division instead of modulo, which is essential for the Euclidean algorithm.",2,"The logic demonstrates understanding of iterative problem-solving, but the relationship between successive GCD calculations is incorrectly implemented. The Euclidean algorithm relies on remainder operations, not division, to maintain the fundamental GCD property between iterations.",2,"While you've successfully applied the concept of a loop for repeated calculations, the implementation needs adjustment. Replace the division operator (/) with modulo (%) to correctly implement the Euclidean algorithm and handle all positive integer inputs properly.",2,"The code structure reveals proper decomposition into a separate function and main program flow. However, the mathematical relationship between successive iterations is broken by using division instead of finding remainders, which affects the algorithm's correctness.",2,"The solution is efficient in terms of space complexity and maintains good code organization, but its effectiveness is compromised by the division operator. The current implementation will fail for most input pairs, making it unreliable for practical use.",2,"Consider enhancing the function by adding input validation, supporting negative numbers through absolute value conversion, and implementing error handling. You might also explore recursive implementation or iterative optimization using bit operations.",2,
-function with while-loop (Variation 4),Write a function that finds the Greatest Common Divisor of two numbers using a while loop.,"#include <iostream>
-using namespace std;
-
-int findGCD(int a, int b) {
-    while (b != 0) {
-        int temp = b;
-        b = a / b;          
-        a = temp;
-    }
-    return a;
-}
-
-int main() {
-    int num1 = 48, num2 = 36;
-    cout << ""GCD of "" << num1 << "" and "" << num2 << "" is: "" << findGCD(num1, num2);
-    return 0;
-}",cpp,medium,"Your code shows recognition of basic GCD algorithm elements including the while loop structure and variable assignments. However, there's a fundamental error in the division operation (a / b) where it should be the modulo operation (a % b) to correctly implement Euclidean's algorithm. The core mathematical concept requires finding remainders, not quotients.",3,"The implementation demonstrates understanding of the iterative nature of GCD calculation, using temporary variable storage for swapping. The relationship between successive divisions is captured in the loop structure, though the logic needs refinement to properly represent the mathematical relationship between consecutive GCD calculations.",2,"While you've successfully applied the concept of iterative calculation and variable swapping, the practical implementation contains a critical flaw in the division operation. The GCD algorithm requires finding remainders through modulo operations to progressively reduce the numbers until reaching the greatest common divisor.",2,"The code structure reveals a clear pattern of successive divisions, but the mathematical relationship between iterations is incorrect. The algorithm's effectiveness depends on reducing larger numbers through remainder calculations, which isn't achieved with the current division operator. The variable swapping mechanism is properly structured but serves an incorrect mathematical sequence.",3,"The current implementation, while showing good programming principles in terms of function organization and variable management, fails to effectively compute GCD due to the division operator. The algorithm's efficiency would be acceptable if the core mathematical operation was correct, but the fundamental calculation error prevents proper execution.",2,"Consider enhancing the algorithm by replacing the division with modulo operation (a % b), and you might explore optimization opportunities such as handling negative numbers, adding input validation, or implementing alternative GCD methods like recursive solutions or binary GCD algorithm for better performance with larger numbers.",1,
 function with while-loop (Variation 4),Write a function that finds the Greatest Common Divisor of two numbers using a while loop.,"#include <iostream>
 using namespace std;
 
@@ -10198,23 +9999,6 @@ int main() {
     cout << ""Reversed number: "" << reverseNumber(number);
     return 0;
 }",cpp,medium,"Your code demonstrates fundamental understanding of while loops and modulo operations. However, the reversed variable isn't initialized, which could lead to undefined behavior. Remember that all variables need proper initialization before use in C++.",3,The logic behind using modulo and division operations to extract digits shows good comprehension of number manipulation. The relationship between multiplying by 10 and adding remainder effectively builds the reversed number digit by digit.,2,"You've successfully implemented the number reversal algorithm using a while loop, though the solution could benefit from input validation. The current implementation assumes positive integers, but numbers can be negative or zero.",2,"The code's structure reveals a clear separation between the reversal logic and user interaction. The while loop condition effectively handles the digit extraction process, but the solution doesn't account for potential integer overflow during reversal.",2,"Your approach is efficient with O(log n) complexity based on the number of digits. However, the lack of error handling and edge cases like negative numbers or overflow conditions makes the solution less robust for production use.",2,"Consider enhancing the solution by adding input validation, handling negative numbers, and implementing overflow detection. You might also explore using string conversion or recursive approaches as alternative solutions.",2,
-function with while-loop (Variation 2),Write a function that reverses a given number using a while loop.,"#include <iostream>
-using namespace std;
-int reverseNumber(int num) {
-    int reversed;
-    while (num != 0) {        
-        reversed = reversed * 10 + num % 10;
-        num /= 10;
-    }
-    return reversed;
-}
-int main() {
-    int number;
-    cout << ""Enter a number: "";
-    cin >> number;
-    cout << ""Reversed number: "" << reverseNumber(number);
-    return 0;
-}",cpp,medium,"Your code demonstrates fundamental understanding of while loops and modulo operations. However, the reversed variable isn't initialized, which could lead to undefined behavior. Remember that all variables need proper initialization before use in C++.",3,The logic behind using modulo and division operations to extract digits shows good comprehension of number manipulation. The relationship between multiplying by 10 and adding remainder effectively builds the reversed number digit by digit.,2,"You've successfully implemented the number reversal algorithm using a while loop, though the solution could benefit from input validation. The current implementation might face issues with negative numbers or when the reversed result exceeds integer limits.",2,"The code's structure reveals a clear separation between input handling and the reversal logic. The while loop efficiently extracts digits, but the algorithm's behavior with edge cases like leading zeros or negative numbers needs closer examination.",2,"While the solution effectively handles basic cases, it lacks robustness in terms of error handling and edge cases. The choice of int data type might limit the range of numbers that can be safely reversed without overflow.",2,"Consider enhancing the solution by adding input validation, handling negative numbers, and implementing overflow detection. Using long long instead of int could extend the range of numbers that can be processed safely.",2,
 function with while-loop (Variation 3),Write a function that reverses a given number using a while loop.,"#include <iostream>
 using namespace std;
 int reverseNumber(int num) {
@@ -10249,23 +10033,6 @@ int main() {
     cout << ""Reversed number: "" << reverseNumber(number);
     return 0;
 }",cpp,medium,"Your code demonstrates fundamental understanding of while loops and modulo operations. However, the reversed calculation needs attention as it's currently adding digits instead of building the reversed number through proper place value manipulation.",2,"The relationship between modulo and division operations shows good grasp of number manipulation concepts. Yet, the reversed number construction misses the crucial multiplication step needed to shift digits into their proper positions.",2,"While you've correctly implemented the loop structure and basic number extraction, the reversal logic needs modification. The reversed number should be multiplied by 10 before adding each new digit to properly construct the reversed value.",2,"The code's structure reveals a logical approach to digit extraction, but the relationship between extracted digits and their placement in the final number isn't properly established. This affects how the digits are reconstructed in reverse order.",2,"The solution is partially effective as it successfully extracts digits but fails to maintain their proper weight in the reversed number. The current implementation adds digits instead of positioning them, leading to incorrect results for multi-digit numbers.",2,Consider enhancing the solution by using 'reversed = (reversed * 10) + num % 10' to properly position digits. This modification would correctly preserve the place values while reversing the number's digits.,2,
-function with while-loop (Variation 4),Write a function that reverses a given number using a while loop.,"#include <iostream>
-using namespace std;
-int reverseNumber(int num) {
-    int reversed = 0;
-    while (num != 0) {
-        reversed = reversed * 10 + num % 10;
-        num = num / 10;      
-    }
-    return reversed;
-}
-int main() {
-    float number;             
-    cout << ""Enter a number: "";
-    cin >> number;
-    cout << ""Reversed number: "" << reverseNumber(number);
-    return 0;
-}",cpp,medium,"Your code demonstrates fundamental understanding of while loops and arithmetic operators for digit manipulation. The modulo (%) and division (/) operators are correctly used to extract and process individual digits, showing grasp of basic number processing concepts.",2,The relationship between the multiplication by 10 and the modulo operation shows comprehension of place value principles. The way you've structured the reversed number building process reflects understanding of how digits can be reconstructed in reverse order.,2,"While your implementation successfully reverses integers, using a float data type in main() for input could lead to precision issues. The algorithm correctly applies the digit extraction pattern, but the type mismatch between input and function parameter needs attention.",2,"The solution breaks down the number reversal into two key operations: digit extraction and position shifting. The while loop's termination condition effectively handles both positive and negative numbers, though decimal numbers aren't accounted for in the current design.",2,"The algorithm is efficient with O(log n) complexity based on digit count, and handles basic cases well. However, it lacks input validation and doesn't address potential integer overflow scenarios when reversing large numbers, which could lead to unexpected results.",2,"Consider enhancing the solution by adding overflow detection, implementing decimal number support, and including input validation. A template-based approach could allow for different numeric types while maintaining the core reversal logic.",2,
 function with while-loop (Variation 4),Write a function that reverses a given number using a while loop.,"#include <iostream>
 using namespace std;
 int reverseNumber(int num) {
@@ -10409,24 +10176,6 @@ int main() {
     cout << ""Decimal equivalent: "" << binaryToDecimal(binary);
     return 0;
 }",cpp,medium,Your code demonstrates fundamental understanding of while loops and arithmetic operators. The base-2 number system concept is correctly implemented using modulo and division operations. The basic structure shows proper function definition and parameter passing.,3,The relationship between binary and decimal systems is well-represented in your logic. You've shown good comprehension of how each binary digit contributes to the final decimal value through positional multiplication. The sequential processing of digits demonstrates understanding of number system conversion principles.,3,"You've successfully implemented the binary-to-decimal conversion algorithm using appropriate control structures. The while loop effectively processes each digit, and the mathematical operations correctly accumulate the decimal value. The solution shows practical application of number system conversion concepts.",3,"The code's structure reveals a clear pattern of digit extraction and power-of-two multiplication. However, the base variable starts at 2 instead of 1, which could lead to incorrect results. The relationship between the loop iteration and power calculation needs careful examination.",3,"While the implementation is straightforward, it lacks input validation for non-binary numbers. The approach using integer division is memory-efficient but limited to smaller binary numbers due to potential integer overflow. Consider the trade-offs between simplicity and robustness.",3,"Consider enhancing the solution by adding error handling for invalid inputs, supporting larger numbers using long long data type, or implementing alternative approaches using bitwise operations. A recursive solution might offer an interesting perspective on the same problem.",2,
-function with while-loop (Variation 4),Write a function that converts a binary number to decimal using a while loop.,"#include <iostream>
-using namespace std;
-int binaryToDecimal(int binary) {
-    int decimal = 0, base = 1;
-    while (binary > 0) {
-        decimal += (binary % 2) * base;  
-        binary /= 10;
-        base *= 2;
-    }
-    return decimal;
-}
-int main() {
-    int binary;
-    cout << ""Enter binary number: "";
-    cin >> binary;
-    cout << ""Decimal equivalent: "" << binaryToDecimal(binary);
-    return 0;
-}",cpp,medium,"Your code correctly identifies the fundamental elements of binary conversion, using modulo and division operations within a while loop structure. The base variable tracks powers of 2, which is essential for binary number systems.",2,"The relationship between binary and decimal is well-represented in your logic, showing how each binary digit contributes to the final decimal value through positional notation. The progression of the base variable by powers of 2 demonstrates understanding of place values.",2,"Your implementation effectively handles the binary to decimal conversion process, though it assumes valid binary input. The solution demonstrates practical application of mathematical concepts through programmatic constructs, particularly in the use of the while loop for digit extraction.",2,The algorithm's approach of processing digits from right to left aligns with the mathematical principle of positional notation. The interplay between modulo operations for digit extraction and division for number reduction shows careful consideration of number processing patterns.,2,"While the solution works for basic binary numbers, it lacks input validation to ensure only 0s and 1s are processed. The current implementation might produce incorrect results with invalid inputs, though the core conversion logic is mathematically sound.",2,"Consider enhancing the function with input validation, handling negative numbers, or implementing alternative approaches using bitwise operations. The solution could also be extended to support different base conversions with minimal modifications to the core logic.",2,
 function with while-loop (Variation 4),Write a function that converts a binary number to decimal using a while loop.,"#include <iostream>
 using namespace std;
 int binaryToDecimal(int binary) {
@@ -10592,23 +10341,6 @@ function with while-loop (Variation 1),Create a function that reverses a given n
 using namespace std;
 int reverseNumber(int num) {
     int reversed = 0;
-    while (num > 0) {          
-        reversed = reversed * 10 + num % 10;
-        num /= 10;
-    }
-    return reversed;
-}
-int main() {
-    int number;
-    cout << ""Enter a number: "";
-    cin >> number;
-    cout << ""Reversed number: "" << reverseNumber(number);
-    return 0;
-}",cpp,medium,"Your code demonstrates solid grasp of fundamental C++ elements including while loops, arithmetic operators, and modulo operations. The basic structure shows clear understanding of function definition, parameter passing, and return values essential for number manipulation.",2,The relationship between modulo and division operations in your solution shows good comprehension of how digits can be extracted and reconstructed. The sequential transformation of the number through each iteration reveals understanding of numeric place values and mathematical patterns.,2,You've effectively implemented the number reversal algorithm using appropriate control flow and arithmetic operations. The solution correctly handles digit extraction and reconstruction while maintaining proper variable scope and function organization.,2,The code exhibits a clear pattern of digit extraction and reconstruction where each iteration processes one digit while building the reversed number. The relationship between the input degradation and output construction shows thoughtful algorithm design.,2,"Your solution efficiently handles number reversal with minimal space complexity and linear time complexity. However, the current implementation doesn't address edge cases like negative numbers or potential integer overflow situations that could affect reliability.",2,"Consider extending the solution to handle negative numbers by incorporating sign preservation, adding input validation, and implementing overflow protection. A more robust version could also include error handling and support for different numeric types.",2,
-function with while-loop (Variation 1),Create a function that reverses a given number using a while loop.,"#include <iostream>
-using namespace std;
-int reverseNumber(int num) {
-    int reversed = 0;
     while (num > 0) {           
         reversed = reversed * 10 + num % 10;
         num /= 10;
@@ -10639,23 +10371,6 @@ int main() {
     cout << ""Reversed number: "" << reverseNumber(number);
     return 0;
 }",cpp,medium,"Your code demonstrates fundamental understanding of while loops and modulo operations. However, the reversed variable isn't initialized, which could lead to undefined behavior. Remember that local variables in C++ must be initialized before use.",3,The logic behind using modulo and division operations to extract digits shows good comprehension of number manipulation. The relationship between multiplying by 10 and adding the remainder effectively builds the reversed number digit by digit.,2,"You've successfully implemented the number reversal algorithm using a while loop, though the solution could benefit from input validation. The current implementation assumes positive integers, but real-world applications would need to handle negative numbers and edge cases.",2,"The code's structure reveals a clear separation between input handling and the reversal logic. The while loop efficiently extracts digits until the number becomes zero, though the relationship between the input constraints and potential overflow situations needs consideration.",2,"While the solution effectively reverses numbers, it lacks robustness against integer overflow and edge cases. The trade-off between simplicity and comprehensive error handling is evident, and the current implementation prioritizes readability over reliability.",2,"Consider enhancing the solution by adding input validation, handling negative numbers, and implementing overflow detection. A more robust version could use long long for larger numbers or implement a string-based approach for unlimited-length numbers.",2,
-function with while-loop (Variation 2),Create a function that reverses a given number using a while loop.,"#include <iostream>
-using namespace std;
-int reverseNumber(int num) {
-    int reversed;
-    while (num != 0) {          
-        reversed = reversed * 10 + num % 10;
-        num /= 10;
-    }
-    return reversed;
-}
-int main() {
-    int number;
-    cout << ""Enter a number: "";
-    cin >> number;
-    cout << ""Reversed number: "" << reverseNumber(number);
-    return 0;
-}",cpp,medium,"Your code demonstrates basic understanding of while loops, modulo operations, and integer division. However, the reversed variable isn't initialized, which could lead to undefined behavior. These fundamental operations are essential for number manipulation.",3,The logic behind extracting digits using modulo and rebuilding the number through multiplication shows good comprehension of number system principles. The relationship between base-10 positioning and the multiplication by 10 reflects solid mathematical understanding.,2,"You've successfully implemented the number reversal algorithm using a while loop, though the solution could benefit from input validation. The technique of extracting digits and reconstructing the number is appropriately applied, but consider handling edge cases.",2,"The relationship between digit extraction and number reconstruction is clear, but the code lacks error handling for potential integer overflow scenarios. The interaction between the loop condition and number reduction shows good structural decomposition.",2,"While the solution effectively reverses numbers, it doesn't account for negative numbers or overflow conditions. The algorithm's efficiency is good with O(log n) complexity, but its robustness could be improved through proper variable initialization and bounds checking.",2,"Consider enhancing the solution by adding input validation, handling negative numbers, and implementing overflow detection. You might also explore alternative approaches using string conversion or recursion for better readability or different performance characteristics.",2,
 function with while-loop (Variation 2),Create a function that reverses a given number using a while loop.,"#include <iostream>
 using namespace std;
 int reverseNumber(int num) {
@@ -11012,32 +10727,12 @@ function with while-loop (Variation 1),"Create a function that calculates the le
 using namespace std;
 int collatzLength(int n) {
     int length = 1;
-    while (n > 1) {           
-        n = (n % 2 == 0) ? n/2 : 3*n + 1;
-        length++;
-    }
-    return length;
-}",cpp,hard,"Your code correctly implements the fundamental Collatz sequence rules using a while loop and conditional operator. The core mathematical operations (divide by 2, multiply by 3 and add 1) are properly represented, showing good grasp of basic arithmetic operations and control flow.",2,The implementation demonstrates clear understanding of the sequence's logic by using the modulo operator for even/odd detection and the ternary operator for concise branching. The relationship between the current number and its next value is well-expressed in the transformation step.,2,"You've effectively translated the mathematical concept into working code, using appropriate variable types and loop structures. The length counter increments properly with each iteration, tracking the sequence progression until the termination condition is met.",2,"The code structure reveals efficient decision-making by combining condition checking and value transformation in a single line. The relationship between the loop condition, transformation step, and length counting shows thoughtful organization of the algorithm's components.",2,"The solution is memory-efficient as it only stores the current number and length. However, consider potential integer overflow issues with large numbers, as the 3n+1 operation can produce very large intermediate values that might exceed integer limits.",2,"Consider extending the function to handle larger numbers using long long integers, or adding sequence visualization capabilities. You could also track maximum values reached or implement memoization to cache previously calculated sequence lengths for better performance in multiple calculations.",2,
-function with while-loop (Variation 1),"Create a function that calculates the length of the Collatz sequence for a given number n. The sequence follows these rules: if n is even, divide by 2; if n is odd, multiply by 3 and add 1. Continue until n becomes 1.","#include <iostream>
-using namespace std;
-int collatzLength(int n) {
-    int length = 1;
     while (n > 1) {          
         n = (n % 2 == 0) ? n/2 : 3*n + 1;
         length++;
     }
     return length;
 }",cpp,hard,Your code correctly implements the fundamental Collatz sequence rules using a while loop and conditional operator. The basic structure shows good recognition of integer operations and control flow elements essential for sequence generation.,2,"The implementation demonstrates solid comprehension of the Collatz conjecture's mathematical relationship, effectively translating the even/odd conditions into programming logic while maintaining the sequence's progression towards 1.",1,You've successfully applied the ternary operator for concise condition handling and properly tracked the sequence length through iteration. The function effectively processes inputs and returns accurate sequence lengths following the specified rules.,2,The solution reveals careful consideration of the relationship between sequence generation and length counting. The while loop's condition and the internal transformation logic work together cohesively to handle both even and odd cases.,2,"The implementation is memory-efficient using only essential variables, though it could benefit from input validation. The ternary operator choice offers concise logic but might trade readability for brevity in this context.",2,Consider extending the function to handle edge cases and larger numbers using long long data type. Adding overflow detection and implementing memoization could significantly improve performance for repeated calculations within larger applications.,2,
-function with while-loop (Variation 2),"Create a function that calculates the length of the Collatz sequence for a given number n. The sequence follows these rules: if n is even, divide by 2; if n is odd, multiply by 3 and add 1. Continue until n becomes 1.","#include <iostream>
-using namespace std;
-int collatzLength(int n) {
-    int length = 0;           
-    while (n != 1) {
-        n = (n % 2 == 0) ? n/2 : 3*n + 1;
-        length++;
-    }
-    return length;
-}",cpp,hard,"Your code correctly implements the fundamental Collatz sequence rules using a while loop and conditional operator. The core mathematical operations for even (n/2) and odd (3n+1) cases are properly structured, showing good grasp of basic arithmetic and control flow concepts.",2,The implementation demonstrates clear comprehension of the sequence's logic by using the ternary operator to elegantly combine both cases. The relationship between the counter variable and the sequence progression shows understanding of how to track computational steps.,2,"You've effectively translated the mathematical concept into working code, using appropriate variable types and loop structures. The function successfully handles the iterative nature of the sequence while maintaining a clean implementation that returns the desired length count.",2,"The code exhibits efficient organization by combining condition checking and value updating in a single line. The relationship between the while loop condition and the sequence termination criterion is well-structured, though consideration for potential integer overflow scenarios could be valuable.",2,"The solution achieves its goal with minimal code complexity, making good use of the ternary operator for conciseness. However, the current implementation lacks input validation and could benefit from considering upper bounds to prevent potential infinite loops or integer overflow situations.",2,"Consider enhancing the function by adding input validation, implementing overflow protection, or extending it to track the actual sequence values. You might also explore optimizations like memoization for repeated calculations or creating a version that works with larger numbers using long long.",2,
 function with while-loop (Variation 2),"Create a function that calculates the length of the Collatz sequence for a given number n. The sequence follows these rules: if n is even, divide by 2; if n is odd, multiply by 3 and add 1. Continue until n becomes 1.","#include <iostream>
 using namespace std;
 int collatzLength(int n) {
@@ -11057,34 +10752,6 @@ int collatzLength(int n) {
     }        
     return length;
 }",cpp,hard,"Your code shows recognition of basic loop structures and conditional operations, but the length counter isn't being incremented within the while loop, causing it to always return 1 regardless of the sequence length.",1,"The logic demonstrates comprehension of the Collatz sequence rules through the ternary operator, but the relationship between sequence steps and length tracking isn't properly connected in the implementation.",1,"While you've correctly implemented the sequence transformation rules, the practical tracking of sequence length is missing. Consider how each iteration through the while loop represents one step in the sequence.",2,The code structure reveals a disconnect between sequence generation and length counting. The while loop successfully transforms values but fails to capture the relationship between iterations and sequence length.,2,"The solution is elegantly concise in handling number transformations using the ternary operator, but its effectiveness is compromised by the missing length increment, making it unsuitable for determining sequence lengths.",1,"Consider enhancing the solution by adding length++ within the while loop, and explore optimizations like using unsigned long for handling larger numbers or adding overflow protection for more robust sequence generation.",1,
-function with while-loop (Variation 3),"Create a function that calculates the length of the Collatz sequence for a given number n. The sequence follows these rules: if n is even, divide by 2; if n is odd, multiply by 3 and add 1. Continue until n becomes 1.","#include <iostream>
-using namespace std;
-int collatzLength(int n) {
-    int length = 1;
-    while (n != 1) {
-        n = (n % 2 == 0) ? n/2 : 3*n + 1;
-    }                     
-    return length;
-}",cpp,hard,"Your code shows recognition of basic loop structures and conditional operations, but the length counter isn't being incremented within the while loop, causing it to always return 1 regardless of the sequence length.",1,"The logic demonstrates comprehension of the Collatz sequence rules with the ternary operator elegantly handling even/odd cases, but you're missing the connection between the sequence progression and length tracking.",1,"While you've implemented the sequence transformation correctly, the practical tracking of steps isn't working. The length variable needs to increment with each iteration to count the sequence steps.",2,The relationship between the while loop and length variable reveals a critical disconnect - the loop successfully transforms numbers but fails to capture the sequence's growth pattern through each transformation.,1,"Your solution efficiently handles number transformations using the ternary operator, but its effectiveness is compromised by the static length variable, making it unsuitable for determining actual sequence lengths.",1,"Consider enhancing the function by incrementing length inside the loop, adding bounds checking for negative numbers, and potentially storing the sequence values in a vector for analysis or visualization purposes.",1,
-function with while-loop (Variation 3),"Create a function that calculates the length of the Collatz sequence for a given number n. The sequence follows these rules: if n is even, divide by 2; if n is odd, multiply by 3 and add 1. Continue until n becomes 1.","#include <iostream>
-using namespace std;
-int collatzLength(int n) {
-    int length = 1;
-    while (n != 1) {
-        n = (n % 2 == 0) ? n/2 : 3*n + 1;
-    }                   
-    return length;
-}",cpp,hard,"Your code shows recognition of basic loop structures and conditional operations, but the length counter isn't being incremented within the while loop, causing it to always return 1 regardless of the sequence length.",1,"The logic demonstrates comprehension of the Collatz sequence rules with the ternary operator elegantly handling even/odd cases, but you're missing the crucial relationship between each iteration and the sequence length tracking.",1,"While you've correctly implemented the sequence transformation rules, the practical tracking of sequence length isn't working because the length variable remains static throughout the iterations of your while loop.",1,"The relationship between the sequence generation and length counting reveals a disconnect - your transformation logic is sound but the length counting mechanism isn't integrated with the sequence progression, breaking the core functionality.",1,"The code's use of the ternary operator is efficient and readable, but the missing length increment makes the function ineffective for its primary purpose of sequence length calculation. Consider the trade-off between concise syntax and complete functionality.",2,"Consider enhancing the solution by adding 'length++' inside the while loop, and you might explore optimizations like using unsigned integers or adding overflow protection for large numbers that could exceed integer limits.",1,
-function with while-loop (Variation 4),"Create a function that calculates the length of the Collatz sequence for a given number n. The sequence follows these rules: if n is even, divide by 2; if n is odd, multiply by 3 and add 1. Continue until n becomes 1.","#include <iostream>
-using namespace std;
-int collatzLength(int n) {
-    int length = 1;
-    while (n != 1) {
-        n = (n % 2 == 0) ? n/2 : 3n + 1;    
-        length++;
-    }
-    return length;
-}",cpp,hard,"Your code correctly implements the fundamental Collatz sequence rules using a while loop and conditional operator. The basic structure shows understanding of integer operations and control flow, though the syntax error in '3n' should be '3*n'.",2,"The implementation demonstrates good grasp of the sequence's logic, using modulo for even/odd detection and the ternary operator for concise branching. The relationship between each step and sequence progression is clearly expressed through the length counter.",2,"The function effectively tracks sequence length while transforming the input number, showing practical application of loops and conditions. However, consider how this would handle edge cases like negative numbers or potential integer overflow situations.",2,"The code's structure reveals an elegant pattern of state transformation, where each iteration either halves or performs the 3n+1 operation. The length variable serves dual purposes - tracking iterations and providing the final result, showing efficient variable usage.",2,"While the solution is concise and readable, it lacks input validation and overflow protection. The ternary operator offers elegant branching but might sacrifice readability for developers less familiar with this syntax. Consider the trade-off between brevity and clarity.",3,"Consider enhancing the function with input validation, overflow detection, and possibly memoization for repeated calculations. You could also extend it to return the actual sequence or find patterns across different starting numbers.",2,
 function with while-loop (Variation 4),"Create a function that calculates the length of the Collatz sequence for a given number n. The sequence follows these rules: if n is even, divide by 2; if n is odd, multiply by 3 and add 1. Continue until n becomes 1.","#include <iostream>
 using namespace std;
 int collatzLength(int n) {
@@ -11238,23 +10905,6 @@ int main() {
     cout << binaryToDecimal(binary);
     return 0;
 }",cpp,hard,"Your code demonstrates fundamental understanding of while loops and arithmetic operators. However, the binary division should use 10 instead of 2 since you're processing the input as decimal digits. The modulo and multiplication operations form the basic building blocks of this conversion algorithm.",3,"The relationship between binary and decimal is well-represented through the base multiplication pattern. Each digit's position corresponds to a power of 2, and you've correctly implemented this concept through the base variable. The sequential processing of digits shows good comprehension of number system conversion principles.",3,"While your implementation successfully converts binary to decimal, the binary/=2 line incorrectly divides the input. Since you're reading the number as decimal digits, you should use binary/=10 to properly extract each binary digit. This adjustment would make your solution work correctly for actual binary inputs.",3,"The algorithm breaks down the conversion process into three key operations: digit extraction (modulo), position value (base multiplication), and number reduction (division). This pattern effectively handles the place-value system conversion, though the current implementation assumes decimal input format rather than true binary.",2,"Your approach is memory-efficient using only basic variables and a while loop, avoiding arrays or strings. However, the current implementation doesn't validate if the input is actually binary (containing only 0s and 1s), which could lead to incorrect results for invalid inputs.",2,"Consider enhancing the function with input validation to ensure only valid binary digits are processed. You might also explore using bitwise operations for improved performance, or extend the functionality to handle different number bases through parameterization.",2,
-function with while-loop (Variation 3),Create a function that converts a binary number to decimal using a while loop.,"#include <iostream>
-using namespace std;
-int binaryToDecimal(int binary) {
-    int decimal = 0, base = 2;  
-    while (binary > 0) {
-        decimal += (binary % 10) * base;
-        binary /= 10;
-        base *= 2;
-    }
-    return decimal;
-}
-int main() {
-    int binary;
-    cin >> binary;
-    cout << binaryToDecimal(binary);
-    return 0;
-}",cpp,hard,"Your code demonstrates fundamental understanding of while loops and arithmetic operators. The core elements like modulo (%), division (/=), and multiplication (*=) are correctly used for binary manipulation. The basic structure follows proper C++ syntax with necessary includes and main function.",3,"The relationship between binary and decimal conversion is well-represented through the positional number system concept. You've correctly implemented how each binary digit contributes to the final decimal value by using powers of 2, showing good comprehension of number system conversion principles.",2,"The implementation successfully handles binary to decimal conversion through iterative digit extraction. The base multiplication technique effectively applies the positional weight concept, though the current approach assumes input validation and might need protection against invalid binary numbers.",2,"The algorithm breaks down the conversion process into three key operations: digit extraction, weight calculation, and accumulation. The relationship between the base variable and binary digits shows careful consideration of how position affects decimal value, though the approach processes digits in reverse order.",2,"While the solution works efficiently for valid inputs, it lacks robustness in handling invalid binary numbers. The choice of using integer division and modulo operations makes the code straightforward, but using int type limits the size of binary numbers that can be processed effectively.",2,"Consider enhancing the solution by adding input validation to ensure only 0s and 1s are accepted. The algorithm could be modified to work with string inputs to handle larger binary numbers, and you might explore using bitwise operations for potentially more efficient conversion.",2,
 function with while-loop (Variation 3),Create a function that converts a binary number to decimal using a while loop.,"#include <iostream>
 using namespace std;
 int binaryToDecimal(int binary) {
@@ -11581,17 +11231,6 @@ bool isArmstrong(int num) {
     int sum = 0, temp = num;
     while (temp > 0) {
         int digit = temp % 10;
-        sum += digit * digit;  
-        temp /= 10;
-    }
-    return sum == num;
-}",cpp,hard,"Your code shows familiarity with basic programming constructs like loops and modulo operations, but there's a fundamental error in the Armstrong number calculation - you're using squares instead of cubes of digits. The core mathematical concept needs review.",2,"While you've grasped the concept of breaking down digits and accumulating a sum, the relationship between an Armstrong number and its digits isn't fully understood. An Armstrong number requires the sum of cubes (digit³), not squares of its digits.",2,"The implementation demonstrates good use of a while loop for digit extraction and a boolean return type for validation. However, the practical application falls short as the cube operation (digit * digit * digit) is missing, making the function incorrect for actual Armstrong number detection.",2,"The code structure shows clear separation of concerns with digit extraction, processing, and comparison. The logic flow is sound, but the mathematical relationship between input and output is flawed due to the missing exponential calculation.",2,"Your solution is efficient in terms of space complexity and has good readability. However, its effectiveness is compromised by the square instead of cube calculation, making it unsuitable for its intended purpose of identifying Armstrong numbers.",2,"Consider enhancing the function by adding input validation, supporting different power rules (like narcissistic numbers), and implementing a more flexible solution that could work with varying digit powers or number bases.",1,
-function with while-loop (Variation 1),Write a function to check if a number is an Armstrong number (sum of cubes of digits equals the number).,"#include <iostream>
-using namespace std;
-bool isArmstrong(int num) {
-    int sum = 0, temp = num;
-    while (temp > 0) {
-        int digit = temp % 10;
         sum += digit * digit; 
         temp /= 10;
     }
@@ -11628,41 +11267,8 @@ bool isArmstrong(int num) {
         sum += digit * digit * digit;
         num /= 10;
     }
-    return sum == num;  
-}",cpp,hard,Your code demonstrates fundamental understanding of loops and modulo operations for digit extraction. The basic structure shows you recall how to break down a number into its digits using the remainder operator and integer division.,2,"The relationship between Armstrong numbers and digit manipulation is clear in your approach. You've grasped how each digit must be cubed and accumulated, showing good comprehension of the mathematical concept behind Armstrong numbers.",2,"While you've implemented the digit extraction correctly, there's a logical error in comparing sum with num at the end, as num has been modified during the loop. Consider storing the original number in a separate variable for comparison.",2,"The code reveals an interesting pattern of destructive number processing where the input gradually reduces to zero. This approach, while common, creates a side effect where the original number is lost, impacting the final comparison.",2,"Your solution is efficient in terms of space complexity, using only constant extra space. However, the destructive nature of the algorithm affects its correctness. The trade-off between maintaining the original value and memory usage needs consideration.",3,"Consider enhancing the function by adding input validation, supporting different power values for flexibility, or implementing a non-destructive version using string conversion. This could make the function more robust and versatile.",2,
-function with while-loop (Variation 3),Write a function to check if a number is an Armstrong number (sum of cubes of digits equals the number).,"#include <iostream>
-using namespace std;
-bool isArmstrong(int num) {
-    int sum = 0;
-    while (num > 0) { 
-        int digit = num % 10;
-        sum += digit * digit * digit;
-        num /= 10;
-    }
-    return sum == num;  
-}",cpp,hard,"Your code demonstrates fundamental understanding of loops and modulo operations for digit extraction. However, the core logic has a critical flaw as the original number is modified during calculation, making it impossible to compare with the final sum.",2,"The relationship between digits and their cubic values is well-represented through the mathematical operations. The concept of number decomposition shows good comprehension, but the comparison logic needs to account for preserving the original number.",2,"While you've correctly implemented the digit extraction and cubic calculation, storing the initial number in a separate variable would maintain its value for the final comparison. This small change would make your Armstrong number check functional.",2,"The code structure reveals a logical flow from digit extraction to sum calculation, but lacks input validation. The interdependence between the while loop condition and number modification creates an unintended side effect that impacts the final comparison.",2,"The algorithm's efficiency is reasonable with O(log n) complexity based on digit count. However, the current implementation fails its primary purpose due to the number modification issue. The approach to digit processing is sound, but the comparison logic needs revision.",3,"Consider enhancing the function by adding input validation, implementing a more robust comparison mechanism, and potentially extending it to handle different power values for generalized Armstrong numbers. A const parameter would better communicate the input's intended usage.",2,
-function with while-loop (Variation 3),Write a function to check if a number is an Armstrong number (sum of cubes of digits equals the number).,"#include <iostream>
-using namespace std;
-bool isArmstrong(int num) {
-    int sum = 0;
-    while (num > 0) {  
-        int digit = num % 10;
-        sum += digit * digit * digit;
-        num /= 10;
-    }
     return sum == num; 
 }",cpp,hard,"Your code demonstrates basic understanding of loops and modulo operations for digit extraction. However, the fundamental logic has a critical flaw - the original number is modified during calculation, making it impossible to compare with the final sum.",2,"The relationship between digit extraction and sum calculation shows good comprehension of number manipulation concepts. The approach of using repeated division by 10 to process each digit is sound, but the comparison logic needs rethinking.",2,"While you've correctly implemented the digit extraction and cube calculation, storing the initial number in a separate variable would preserve it for final comparison. The current implementation loses the original number through division operations.",2,"The code structure reveals a logical disconnect between accumulating the sum and performing the final comparison. Since num becomes 0 through division, the return statement sum == num will always evaluate to false unless the input is 0.",2,"The algorithm's efficiency is good with O(log n) complexity based on digit count, but its correctness is compromised by the variable reuse pattern. A more robust solution would maintain data integrity throughout the computation.",2,"Consider introducing a temporary variable to store the original number, like 'int original = num;'. This would allow proper comparison while maintaining the current digit processing logic, ensuring accurate Armstrong number verification.",2,
-function with while-loop (Variation 4),Write a function to check if a number is an Armstrong number (sum of cubes of digits equals the number).,"#include <iostream>
-using namespace std;
-bool isArmstrong(int num) {
-    int sum = 0, temp = num;
-    while (temp > 0) {
-        int digit = temp / 10;  
-        sum += digit * digit * digit;
-        temp /= 10;
-    }
-    return sum == num;
-}",cpp,hard,"Your code shows familiarity with basic loop structures and arithmetic operations, but there's a fundamental error in digit extraction. The division operation (temp / 10) should be modulo (temp % 10) to correctly extract individual digits.",2,"The logic behind Armstrong numbers requires understanding how digits contribute to the final sum. Your approach demonstrates this concept, but the relationship between digit extraction and accumulation needs refinement to properly validate Armstrong numbers.",2,"While you've implemented the core algorithm structure, the digit extraction error prevents correct validation. For example, 153 (1³ + 5³ + 3³ = 153) would be incorrectly processed due to the division instead of modulo operation.",2,"The code's flow reveals a systematic approach to breaking down numbers into digits and processing them individually. However, the digit extraction mechanism breaks the crucial relationship between the original number and its cubic sum calculation.",2,"The solution is efficient in terms of space complexity and uses a single loop iteration, but the incorrect digit extraction makes it ineffective. The approach of maintaining a temporary variable and accumulating the sum is sound, though the implementation needs correction.",2,"Consider enhancing the function by adding input validation, supporting different power values for generalized Armstrong numbers, or implementing a more robust version that could handle larger numbers using unsigned long long data type.",1,
 function with while-loop (Variation 4),Write a function to check if a number is an Armstrong number (sum of cubes of digits equals the number).,"#include <iostream>
 using namespace std;
 bool isArmstrong(int num) {
@@ -11759,38 +11365,6 @@ int main() {
     cout << reverseNumber(number);
     return 0;
 }",cpp,hard,"Your code demonstrates solid grasp of fundamental programming elements, using a while loop for iteration and modulo operator for digit extraction. The basic arithmetic operations and variable declarations show proper syntax understanding.",2,"The solution effectively implements the number reversal concept by recognizing that the last digit can be extracted using modulo 10, while multiplication by 10 creates space for the next digit. This shows good comprehension of decimal place values.",2,You've successfully implemented the number reversal algorithm using proper integer manipulation techniques. The sequential processing of digits and accumulation of the reversed number demonstrates practical application of mathematical operations.,2,"The relationship between the input processing and output construction is well-structured. The loop continues until all digits are processed, with each iteration handling digit extraction and position adjustment, showing good component interaction.",2,"While your solution works efficiently for positive integers, it doesn't handle negative numbers or consider potential integer overflow issues. The algorithm's simplicity is commendable, but its robustness could be improved.",2,"Consider extending the function to handle negative numbers, adding input validation, and implementing overflow detection. You might also explore alternative approaches using string conversion or recursive methods for different perspectives on the problem.",2,
-function with while-loop (Variation 1),"Create a function that takes an integer and returns its reverse. For example, if the input is 12345, the function should return 54321.","#include <iostream>
-using namespace std;
-int reverseNumber(int num) {
-    int reversed = 0;
-    while (num > 0) {          
-        reversed = reversed * 10 + num % 10;
-        num /= 10;
-    }
-    return reversed;
-}
-int main() {
-    int number;
-    cin >> number;
-    cout << reverseNumber(number);
-    return 0;
-}",cpp,hard,"Your code demonstrates solid grasp of fundamental programming constructs including loops, arithmetic operators, and modulo operations. The basic structure shows clear understanding of how to manipulate individual digits through mathematical operations.",2,The relationship between multiplication by 10 and digit shifting is well implemented. You've shown good comprehension of how number systems work by using the decimal nature of integers to extract and reconstruct digits in reverse order.,2,The implementation effectively uses the modulo operator to extract digits and integer division to progress through the number. The solution demonstrates practical application of mathematical concepts to solve a string-like problem using purely numeric operations.,2,The algorithm's pattern reveals a clever way of building the reversed number by repeatedly extracting the least significant digit and incorporating it into the result. The relationship between input processing and output construction shows good structural understanding.,2,"While the solution works well for positive integers, it doesn't handle negative numbers or consider potential integer overflow scenarios. The approach is memory efficient but could benefit from input validation and error handling mechanisms.",2,"Consider extending the function to handle negative numbers, adding overflow detection, and implementing error handling. An alternative approach using string conversion could offer different trade-offs in terms of readability versus performance.",2,
-function with while-loop (Variation 2),"Create a function that takes an integer and returns its reverse. For example, if the input is 12345, the function should return 54321.","#include <iostream>
-using namespace std;
-int reverseNumber(int num) {
-    int reversed = 0;
-    while (num != 0) {
-        reversed = num % 10 + reversed * 10;   
-        num = num / 10;
-    }
-    return reversed;
-}
-int main() {
-    int number;
-    cin >> number;
-    cout << reverseNumber(number);
-    return 0;
-}",cpp,hard,"Your code demonstrates solid grasp of fundamental arithmetic operators and loop structures. The modulo and division operations are correctly used to extract digits, showing good recall of basic number manipulation concepts.",2,"The solution shows clear comprehension of how number systems work, particularly in base 10. You've effectively connected the relationship between successive divisions by 10 and digit extraction, demonstrating strong conceptual understanding.",2,You've successfully implemented the number reversal algorithm using a while loop and arithmetic operations. The solution effectively handles the step-by-step process of extracting and rebuilding the number in reverse order.,2,"The code reveals a well-structured relationship between digit extraction and reconstruction. The pattern of multiplying by 10 and adding the remainder creates an elegant reverse accumulation process, though edge cases like negative numbers aren't addressed.",2,"The solution is efficient with O(log n) complexity and minimal space usage. However, it doesn't handle integer overflow scenarios which could occur when reversing large numbers, presenting a potential reliability concern.",2,"Consider enhancing the solution by adding overflow detection, negative number handling, and input validation. A more robust version could use long long for larger numbers or implement a string-based approach for unlimited digit handling.",2,
 function with while-loop (Variation 2),"Create a function that takes an integer and returns its reverse. For example, if the input is 12345, the function should return 54321.","#include <iostream>
 using namespace std;
 int reverseNumber(int num) {
@@ -11807,22 +11381,6 @@ int main() {
     cout << reverseNumber(number);
     return 0;
 }",cpp,hard,"Your code demonstrates solid grasp of fundamental programming elements, using essential arithmetic operators like modulo and division to manipulate digits. The while loop structure and variable initialization show basic understanding of control flow and memory concepts.",2,"The solution reveals good comprehension of how number systems work, particularly in base 10. You've correctly identified that repeatedly extracting the remainder and multiplying by 10 creates the reverse sequence, showing understanding of digit manipulation principles.",2,"You've successfully implemented the digit reversal algorithm using proper variable management and loop control. The solution effectively handles input processing and output display, showing practical application of arithmetic operations in a real-world problem.",2,"The code exhibits clear separation between input handling and number processing logic. The relationship between modulo operations and decimal place values is well-structured, though the solution assumes positive integers without explicit boundary checking.",2,"While your implementation is efficient for basic cases, it doesn't address potential overflow scenarios with large numbers. The algorithm performs well with O(log n) complexity, but could benefit from input validation and error handling mechanisms.",2,Consider extending the solution to handle negative numbers and overflow cases. Adding error checking and implementing a more robust solution using long long or string-based approaches could make the function more versatile and production-ready.,2,
-function with while-loop (Variation 3),"Create a function that takes an integer and returns its reverse. For example, if the input is 12345, the function should return 54321.","#include <iostream>
-using namespace std;
-int reverseNumber(int num) {
-    int reversed;
-    while (num != 0) {         
-        reversed = reversed * 10 + num % 10;
-        num /= 10;
-    }
-    return reversed;
-}
-int main() {
-    int number;
-    cin >> number;
-    cout << reverseNumber(number);
-    return 0;
-}",cpp,hard,"Your code demonstrates fundamental understanding of loops and modulo operations. However, notice that the 'reversed' variable isn't initialized, which could lead to undefined behavior. Remember that all variables need proper initialization before use in C++.",3,"The logic employs the decimal place value system effectively, using multiplication by 10 to shift digits left and modulo to extract digits. The relationship between division, multiplication, and modulo operations forms the core of this number manipulation approach.",2,The implementation successfully extracts digits and rebuilds the number in reverse order. Consider how this same technique could be applied to similar problems like palindrome checking or digit manipulation. The solution shows practical application of number system concepts.,3,"The algorithm's pattern reveals a consistent digit extraction and reconstruction process. Each iteration handles one digit, maintaining the number's integrity while progressively reducing the input. The relationship between input reduction and result building is inversely proportional.",3,"While the solution works for positive integers, it doesn't handle edge cases like negative numbers or potential integer overflow. The space complexity is O(1) and time complexity is O(log n), making it efficient for typical inputs, but consider its limitations with extreme values.",2,"Consider enhancing the function by adding input validation, handling negative numbers, and preventing overflow. You might also explore alternative approaches using string conversion or recursive techniques, each offering different trade-offs in terms of readability and performance.",2,
 function with while-loop (Variation 3),"Create a function that takes an integer and returns its reverse. For example, if the input is 12345, the function should return 54321.","#include <iostream>
 using namespace std;
 int reverseNumber(int num) {
@@ -12369,23 +11927,6 @@ bool isArmstrong(int num) {
     }
     temp = num;
     while (temp != 0) {
-        sum = pow(temp % 10, digits);  
-        temp /= 10;
-    }
-    return sum == num;
-}",cpp,hard,"Your code demonstrates fundamental understanding of loops and arithmetic operations, but there's a critical oversight in the basic number manipulation. The while loops correctly extract digits, but remember that integer operations and power calculations are core to Armstrong number verification.",2,"The approach shows good comprehension of breaking down a number into its digits and the concept of Armstrong numbers. However, the relationship between digit extraction and power calculation needs refinement, as the current implementation loses the connection between individual digits and their cumulative sum.",2,"The implementation attempts to solve the Armstrong number problem but contains a logic error in the summation process. The sum calculation should accumulate results from each digit, but currently overwrites the sum in each iteration, leading to incorrect results for multi-digit numbers.",2,"The code structure reveals a two-phase approach: first counting digits, then processing them. While this pattern is logical, the power calculation isn't properly integrated into the cumulative sum, breaking the essential relationship between digit powers and their total.",2,"The solution is efficient in terms of space complexity and uses appropriate C++ features, but its accuracy is compromised by the summation logic. The use of pow() for integer calculations might also introduce floating-point precision issues that could affect results.",2,Consider enhancing the solution by using += for sum accumulation and potentially implementing a custom integer power function to avoid floating-point imprecision. Adding input validation and handling edge cases would make the solution more robust and production-ready.,2,
-function with while-loop (Variation 3),Create a function that checks if a number is an Armstrong number. An Armstrong number is one where the sum of its digits raised to the power of the number of digits equals the number itself.,"#include <iostream>
-#include <cmath>
-using namespace std;
-
-bool isArmstrong(int num) {
-    int temp = num, digits = 0, sum = 0;
-    while (temp != 0) {
-        digits++;
-        temp /= 10;
-    }
-    temp = num;
-    while (temp != 0) {
         sum = pow(temp % 10, digits); 
         temp /= 10;
     }
@@ -12552,27 +12093,6 @@ int main() {
     primeFactors(num);
     return 0;
 }",cpp,hard,"Your code demonstrates basic understanding of while loops and modulo operations, but the fundamental structure for finding prime factors needs attention. The inner loop's divisor increment is misplaced, affecting the core functionality of identifying prime factors correctly.",2,"The relationship between the nested while loops shows you grasp the concept of continuous division, but the logic connecting prime factorization with divisor progression needs refinement. The current implementation misses the essential principle of exhausting each prime factor before moving to the next.",2,"While you've implemented the nested loop structure for factorization, the practical execution falls short. Moving the divisor increment outside the inner loop would allow complete factorization of each prime number before proceeding to the next potential factor, ensuring correct results.",2,The interaction between your loops reveals a critical pattern issue. The inner loop's premature divisor increment disrupts the natural decomposition sequence of prime factorization. This creates a ripple effect that prevents the algorithm from properly identifying repeated prime factors.,3,"Your approach to prime factorization shows promise in its basic structure, but proves inefficient and potentially incorrect. The current implementation may skip essential prime factors and produce incorrect results, particularly for numbers with repeated prime factors like 12 (2²×3).",2,"Consider restructuring the solution by separating the divisor increment from the inner loop and adding output formatting. You might also explore optimization opportunities like limiting the search range to the square root of n, or implementing a more efficient prime number detection mechanism.",2,
-function with while-loop (Variation 4),Write a function that finds all prime factors of a given number using a while loop.,"#include <iostream>
-using namespace std;
-
-void primeFactors(int n) {
-    int divisor = 2;
-    while (n > 1) {
-        while (n % divisor == 0) {
-            cout << divisor;
-            n = n / divisor;
-            divisor++;  
-        }
-        divisor++;
-    }
-}
-
-int main() {
-    int num;
-    cin >> num;
-    primeFactors(num);
-    return 0;
-}",cpp,hard,"Your code demonstrates basic understanding of while loops and modulo operations, but there's a fundamental issue with the divisor increment placement that affects the core functionality of finding prime factors. The nested structure shows recognition of the need for repeated division by the same prime factor.",2,"The relationship between the outer and inner while loops reveals comprehension of how prime factorization works - repeatedly dividing by smaller numbers until the target becomes 1. However, the logic connecting prime number identification with factor extraction needs refinement.",2,"The implementation attempts to solve prime factorization but incorrectly increments the divisor within the inner loop, causing it to skip potential prime factors. Moving the divisor increment to the outer loop would better align with the intended mathematical process.",2,"The nested loop structure correctly separates two distinct operations: finding each prime factor and exhausting its multiplicity. However, the current flow fails to properly examine all potential factors since the divisor increases too rapidly, missing crucial prime numbers.",2,"While the approach of using nested while loops is efficient for handling repeated factors, the current implementation is ineffective due to premature divisor incrementation. The solution would benefit from maintaining the divisor until it no longer divides the number cleanly.",2,"Consider restructuring to increment the divisor only in the outer loop, adding proper output formatting with multiplication symbols, and implementing error handling for invalid inputs. A more robust solution could also include primality testing for larger optimization.",2,
 function with while-loop,Create a function that converts a binary number to decimal using a while loop.,"#include <iostream>
 using namespace std;
 
@@ -12593,26 +12113,6 @@ int main() {
     cout << binaryToDecimal(binary);
     return 0;
 }",cpp,hard,"Your code demonstrates solid grasp of fundamental binary number properties, using modulo and division operations to extract digits. The while loop structure correctly processes each binary digit sequentially, showing good understanding of basic programming constructs.",2,"The relationship between binary position values and powers of 2 is well-represented in your implementation. The base variable effectively tracks the positional value doubling, showing clear comprehension of how binary numbers map to decimal values.",2,"You've successfully implemented the binary-to-decimal conversion algorithm using proper variable manipulation. The solution effectively handles the input processing and mathematical calculations, though consider input validation for non-binary numbers.",2,"The code's structure reveals a clear pattern of digit extraction and value accumulation. The relationship between the base multiplier and digit position demonstrates good algorithmic decomposition, though the long data type might limit input size.",2,"Your approach is efficient for small to medium binary numbers, using minimal memory and straightforward operations. However, the current implementation lacks error handling and could overflow with large inputs, potentially leading to incorrect results.",2,"Consider enhancing the solution by adding input validation, handling negative numbers, or implementing error messages. An alternative approach could use bitwise operations or string manipulation for improved performance and larger number support.",2,
-function with while-loop (Variation 1),Create a function that converts a binary number to decimal using a while loop.,"#include <iostream>
-using namespace std;
-
-int binaryToDecimal(long binary) {
-    int decimal = 0, base = 1;
-    while (binary > 0) {
-        int lastDigit = binary % 2;  
-        decimal += lastDigit * base;
-        base *= 2;
-        binary /= 10;
-    }
-    return decimal;
-}
-
-int main() {
-    long binary;
-    cin >> binary;
-    cout << binaryToDecimal(binary);
-    return 0;
-}",cpp,hard,"Your code demonstrates fundamental understanding of while loops and modulo operations. The core structure shows proper use of basic arithmetic operators and variable declarations, though the modulo 2 operation seems misaligned with the binary input format.",2,"The relationship between binary and decimal conversion is captured in your base-multiplier approach. The logic follows the place-value principle where each binary digit contributes its weighted value to the final decimal sum, though the current implementation assumes clean binary input.",2,"The implementation successfully uses a while loop for iteration, but the binary processing using modulo 10 and division by 10 treats the input as a decimal number rather than a true binary value. This could lead to incorrect results for certain binary inputs.",2,"The algorithm's flow reveals a disconnect between the intended binary processing and actual decimal-based operations. While the base doubling pattern is correct, the digit extraction method doesn't align with binary number representation, potentially causing logical errors.",2,"The solution's effectiveness is limited by treating binary input as a decimal number. Though the code compiles and runs, it may fail for binary numbers containing digits other than 0 and 1, and lacks input validation to ensure proper binary format.",2,"Consider enhancing the solution by implementing input validation for binary digits, using bitwise operations for more efficient processing, or creating a more robust version that handles different number bases through parameterization.",1,
 function with while-loop (Variation 1),Create a function that converts a binary number to decimal using a while loop.,"#include <iostream>
 using namespace std;
 
@@ -12673,26 +12173,6 @@ int main() {
     cout << binaryToDecimal(binary);
     return 0;
 }",cpp,hard,"Your code demonstrates fundamental understanding of while loops and modulo operations. The core binary-to-decimal conversion relies on basic arithmetic operations and the place value system, which you've correctly implemented through the base variable multiplication.",2,"The relationship between binary and decimal systems is well-represented in your logic. You've grasped how each binary digit contributes to the final decimal value through positional multiplication, showing solid comprehension of number system conversion principles.",2,"You've effectively implemented the conversion algorithm using appropriate data types and loop structures. The sequential processing of binary digits from right to left, combined with the growing base value, shows practical application of number system conversion concepts.",2,"Your solution breaks down the conversion process into distinct operations: digit extraction, power calculation, and accumulation. The relationship between these components creates a systematic approach to processing each binary position's contribution to the final decimal value.",2,"While your implementation works for standard cases, using long for binary input might lead to limitations with larger numbers. The approach of treating binary as a decimal number and using modulo operations, though functional, could be more efficient with bitwise operations.",2,"Consider exploring alternative approaches such as using bitwise operations or string manipulation. You could enhance the code by adding input validation to ensure only valid binary numbers are processed, and potentially implement error handling for invalid inputs.",2,
-function with while-loop (Variation 4),Create a function that converts a binary number to decimal using a while loop.,"#include <iostream>
-using namespace std;
-
-int binaryToDecimal(long binary) {
-    int decimal = 0, base = 1;
-    while (binary >= 0) {  
-        int lastDigit = binary % 10;
-        decimal += lastDigit * base;
-        base *= 2;
-        binary /= 10;
-    }
-    return decimal;
-}
-
-int main() {
-    long binary;
-    cin >> binary;
-    cout << binaryToDecimal(binary);
-    return 0;
-}",cpp,hard,"Your code demonstrates fundamental knowledge of while loops and arithmetic operators, but the condition 'binary >= 0' reveals a basic misunderstanding of loop termination for binary conversion. The core elements of modulo, multiplication, and division operations are present but need refinement.",2,"The relationship between binary place values and the base-2 system is reflected in your multiplication by 2 (base *= 2), showing comprehension of number system principles. However, the connection between input validation and binary number properties needs strengthening.",2,"While you've implemented the binary-to-decimal conversion algorithm using appropriate arithmetic operations, the loop condition creates practical issues with input handling. The program will continue processing digits even after the number ends, leading to incorrect results.",2,"The code structure reveals a pattern of digit extraction and place value calculation that aligns with binary number theory. However, the interaction between the while loop condition and the binary number processing creates a logical flaw that affects the entire conversion process.",2,"The solution's effectiveness is compromised by the infinite loop condition. Though the basic conversion logic is sound, the current implementation fails to properly terminate when the binary number is fully processed, making it unreliable for practical use.",2,Consider enhancing the solution by changing to 'while (binary > 0)' and adding input validation to ensure only valid binary numbers (containing just 0s and 1s) are processed. This would create a more robust and reliable conversion function.,2,
 function with while-loop (Variation 4),Create a function that converts a binary number to decimal using a while loop.,"#include <iostream>
 using namespace std;
 
